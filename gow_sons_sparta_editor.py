@@ -9,8 +9,11 @@ from pathlib import Path
 APP_TITLE = "God of War: Sons of Sparta - Wallet Editor"
 MAX_QUANTITY = 2147483647
 
-# Lista fechada: somente estes 20 itens podem ser alterados.
+# Lista fechada: somente estes 26 itens podem ser alterados.
 # Não adicionar regras genéricas por prefixo ou categoria.
+#
+# Os cinco novos itens mythic foram identificados no HTML.
+# Sua edição ainda precisa ser testada no jogo.
 
 CATALOG = {
     # Ingredientes
@@ -25,6 +28,12 @@ CATALOG = {
 
     # Oferendas
     "loot_epic_apollo": "Oliva de Apolo",
+    "loot_mythic_apollo": "Jacinto Imortal",
+    "loot_mythic_hestia": "Bale Eterno",
+    "loot_mythic_demeter": "Cornucópia Radiante",
+    "loot_mythic_artemis": "Amaranto Imortal",
+    "loot_mythic_dionysus": "Pinha Divina",
+    "loot_mythic_nike": "Coroa Dourada",
 
     # Moedas
     "loot_currency": "Barra de Ferro",
@@ -270,7 +279,7 @@ class SaveEditor:
 
         ttk.Label(
             bulk,
-            text="Somente os 20 itens autorizados."
+            text="Somente os 26 itens autorizados."
         ).pack(side="left", padx=10)
 
         table_frame = ttk.Frame(self.window, padding=10)
