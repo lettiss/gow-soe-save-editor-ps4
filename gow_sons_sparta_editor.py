@@ -49,6 +49,16 @@ CATALOG = {
     "loot_epic_spear_tail": "Sal Jônico",
     "loot_rare_shield": "Placa Durável",
     "loot_epic_shield": "Liga Metálica do Elísio",
+    "loot_epic_artemis": "Oliva Sagrada de Ártemis",
+    "loot_epic_charm_magical": "Coração do Pavor",
+    "loot_epic_charm_physical": "Semente de Romã",
+    "loot_epic_demeter": "Oliva Sagrada de Deméter",
+    "loot_epic_dionysus": "Oliva Sagrada de Dionísio",
+    "loot_epic_gorgon": "Lágrima de Pedra",
+    "loot_epic_hestia": "Oliva Sagrada de Héstia",
+    "loot_epic_nike": "Oliva Sagrada de Nike",
+    "loot_epic_siren": "Crina de Linho",
+    "loot_epic_temple": "Oferenda Sagrada do Templo",
 }
 
 
