@@ -1,70 +1,48 @@
-# gow-soe-save-editor-ps4-
-A Quick save editor for Sons of Sparta (ps4), don't know if works on other platforms.
+God of War: Sons of Sparta — PS4 Save & Wallet Editor
 
-Should use Apollo save tool to get save file and load on ps4 after editting.
+A lightweight save editor for God of War: Sons of Sparta (PS4) written in Python. Allows editing item and currency quantities in decrypted .dat save files extracted via Apollo Save Tool.
+(Editor de saves e carteira para God of War: Sons of Sparta (PS4) em Python. Permite editar a quantidade de itens e recursos em arquivos .dat descriptografados via Apollo Save Tool.)
 
-GOD OF WAR: SONS OF SPARTA - WALLET EDITOR
-==========================================
+Overview / Visão Geral
 
-REQUISITOS
-----------
-- Save do jogo descriptografado.
-- Windows 10 ou 11.
-- Para compilar: Python 3.10 ou superior.
+This tool modifies authorized item and wallet IDs in decrypted PS4 save files without touching equipment, skills, or quest items. It can be run directly via Python or compiled into a standalone Windows .exe.
+• Platform: PlayStation 4 (PS4) — Untested on other platforms
+• Save Format: Decrypted .dat files (requires Apollo Save Tool or similar)
+• OS: Windows 10 / 11
+• Language: Python 3.10+
 
-COMPILACAO
-----------
-1. Coloque estes arquivos na mesma pasta:
-   - gow_sons_sparta_editor.py
-   - gerar_exe_windows.bat
+Features & Behavior / Funcionalidades
 
-2. Execute gerar_exe_windows.bat.
+• 20 Authorized Item IDs: Edits only the 20 item/resource IDs explicitly registered in the editor.
+• Safe Updates: Updates quantities for existing items and inserts missing items only when set above 0.
+• FoundItems Flag: Automatically sets the FoundItems flag when an item increases from 0 to a positive value (does not remove the flag if reduced back to 0).
+• Duplicate Consolidation: Merges duplicate entries of authorized IDs into a single clean record.
+• Non-Destructive: Preserves unauthorized items, equipment, skills, and quest items untouched, and exports to a new file instead of overwriting your original save.
 
-3. Aguarde a compilacao.
+Requirements / Requisitos
 
-4. O executavel sera criado em:
-   dist\GodOfWar_SonsOfSparta_WalletEditor.exe
+• Decrypted God of War: Sons of Sparta PS4 save file (.dat)
+• Apollo Save Tool (PS4) to export/decrypt and re-import/encrypt saves on the console
+• Windows 10 or Windows 11
+• Python 3.10+ (only required if running from source or compiling the .exe)
 
-UTILIZACAO
-----------
-1. Abra o programa.
-2. Clique em "Abrir save .dat".
-3. Selecione o save descriptografado.
-4. Edite a quantidade desejada.
-5. Clique em "Exportar save editado".
-6. Escolha um novo nome para o arquivo.
+Installation & Compilation / Compilação (Windows)
 
-O save original nao sera sobrescrito.
+1. Place gow_sons_sparta_editor.py and gerar_exe_windows.bat in the same folder.
+2. Run gerar_exe_windows.bat and wait for the build to finish.
+3. Locate the compiled executable at: dist\GodOfWar_SonsOfSparta_WalletEditor.exe
 
-ITENS
------
-O editor permite alterar exclusivamente os 20 IDs
-explicitamente cadastrados no programa.
 
-Os sete materiais adicionados recentemente foram
-identificados no catalogo HTML do editor de referencia,
-mas sua insercao em saves ainda precisa ser testada
-individualmente no jogo.
+How to Use / Como Usar
 
-COMPORTAMENTO
--------------
-- Itens existentes: atualiza a quantidade.
-- Itens ausentes: insere somente quando a quantidade
-  definida for maior que zero.
-- FoundItems: adiciona a flag quando o item passa de
-  quantidade zero para uma quantidade positiva.
-- Quantidade reduzida para zero: nao remove FoundItems.
-- Registros repetidos dos itens autorizados: consolida
-  em um unico registro.
-- Itens fora da lista autorizada: preservados sem alteracao.
-- Equipamentos, habilidades e itens de missao: nao sao
-  editados intencionalmente.
+1. Export Save: Use Apollo Save Tool on your PS4 to copy and decrypt your God of War: Sons of Sparta save file to a USB drive.
+2. Open Editor: Launch GodOfWar_SonsOfSparta_WalletEditor.exe (or run python gow_sons_sparta_editor.py).
+3. Load Save: Click "Abrir save .dat" and select your decrypted save file.
+4. Edit Quantities: Set the desired amounts for the available items/resources.
+5. Export: Click "Exportar save editado" and save it under a new filename.
+6. Re-import: Copy the edited save back to your PS4 and resign/import it using Apollo Save Tool.
 
-IMPORTANTE
-----------
-Esta versao ainda precisa de testes práticos no jogo.
-Comece utilizando uma cópia do save e mantenha sempre
-o arquivo original guardado.
+Disclaimer / Aviso Importante
 
-A compilacao do EXE nao significa que todas as alteracoes
-foram validadas pelo jogo.
+• Backup First: Always keep a backup of your original unedited save file before testing changes.
+• Work in Progress: Seven recently added materials were mapped from the reference catalog and still require individual in-game validation. Compiling the .exe does not guarantee that all edited values are accepted by the game.
