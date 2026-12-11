@@ -8,57 +8,119 @@ from pathlib import Path
 
 APP_TITLE = "God of War: Sons of Sparta - Wallet Editor"
 MAX_QUANTITY = 2147483647
+DEFAULT_QUANTITY = 999999
 
-# Lista fechada: somente estes 26 itens podem ser alterados.
+FLAGS_TO_REMOVE = (
+    "loot_epic_temple",
+)
+
+# Lista fechada: somente estes 40 itens podem ser alterados.
 # Não adicionar regras genéricas por prefixo ou categoria.
-#
-# Os cinco novos itens mythic foram identificados no HTML.
-# Sua edição ainda precisa ser testada no jogo.
 
 CATALOG = {
     # Ingredientes
     "loot_common_charm": "Resquícios de Podridão",
     "loot_common_wing": "Asa da Divagação",
     "loot_common_fang": "Presa do Medo",
-    "loot_rare_feather": "Pena de Ave",
-    "loot_mythic_lost_boy": "Pelo de Leão",
-    "loot_boss_cyclops": "Olho de Ciclope",
     "loot_rare_tail": "Ponta da Cauda",
+    "loot_rare_feather": "Pena de Ave",
+    "loot_common_shell": "Concha do Mar",
     "loot_rare_fur": "Monte de Pelo",
+    "loot_epic_charm_physical": "Semente de Romã",
+    "loot_epic_charm_magical": "Coração do Pavor",
+    "loot_mythic_boar_jr": "Presa de Ouro",
+    "loot_mythic_lost_boy": "Pelo de Leão",
+    "loot_epic_gorgon": "Lágrima de Pedra",
+    "loot_mythic_ladon": "Escama de Serpente",
+    "loot_mythic_circe": "Garra de Gato",
+    "loot_boss_cyclops": "Olho de Ciclope",
+    "loot_epic_siren": "Cabelo Loiro",
+    "loot_rare_charm": "Poeira da Morte",
 
     # Oferendas
+    "loot_epic_nike": "Oliva de Nike",
+    "loot_epic_hestia": "Oliva de Héstia",
+    "loot_epic_demeter": "Oliva de Deméter",
+    "loot_epic_dionysus": "Oliva de Dionísio",
+    "loot_epic_artemis": "Oliva de Ártemis",
     "loot_epic_apollo": "Oliva de Apolo",
-    "loot_mythic_apollo": "Jacinto Imortal",
-    "loot_mythic_hestia": "Bale Eterno",
-    "loot_mythic_demeter": "Cornucópia Radiante",
-    "loot_mythic_artemis": "Amaranto Imortal",
-    "loot_mythic_dionysus": "Pinha Divina",
     "loot_mythic_nike": "Coroa Dourada",
+    "loot_mythic_hestia": "Fardo Eterno",
+    "loot_mythic_demeter": "Cornucópia Radiante",
+    "loot_mythic_dionysus": "Pinha Divina",
+    "loot_mythic_artemis": "Amaranto Imortal",
+    "loot_mythic_apollo": "Jacinto Imortal",
 
-    # Moedas
-    "loot_currency": "Barra de Ferro",
+    # Moeda
     "loot_orb_red": "Orbe de Sangue",
+    "loot_currency": "Barra de Ferro",
 
     # Materiais
     "loot_common_spear": "Sucata Enferrujada",
     "loot_common_shield": "Minério Bruto",
     "loot_rare_spear": "Metal Reluzente",
+    "loot_rare_shield": "Placa Durável",
     "loot_epic_spear_tip": "Pedra de Amolar de Creta",
     "loot_epic_spear_tip_status": "Cristal Egeu",
     "loot_epic_spear_grip": "Couro Coríntio",
     "loot_epic_spear_tail": "Sal Jônico",
-    "loot_rare_shield": "Placa Durável",
     "loot_epic_shield": "Liga Metálica do Elísio",
-    "loot_epic_artemis": "Oliva Sagrada de Ártemis",
-    "loot_epic_charm_magical": "Coração do Pavor",
-    "loot_epic_charm_physical": "Semente de Romã",
-    "loot_epic_demeter": "Oliva Sagrada de Deméter",
-    "loot_epic_dionysus": "Oliva Sagrada de Dionísio",
-    "loot_epic_gorgon": "Lágrima de Pedra",
-    "loot_epic_hestia": "Oliva Sagrada de Héstia",
-    "loot_epic_nike": "Oliva Sagrada de Nike",
-    "loot_epic_siren": "Crina de Linho",
-    "loot_epic_temple": "Oferenda Sagrada do Templo",
+}
+
+
+# Ordem e organização visual das categorias.
+CATEGORIES = {
+    "Ingredientes": [
+        "loot_common_charm",
+        "loot_common_wing",
+        "loot_common_fang",
+        "loot_rare_tail",
+        "loot_rare_feather",
+        "loot_common_shell",
+        "loot_rare_fur",
+        "loot_epic_charm_physical",
+        "loot_epic_charm_magical",
+        "loot_mythic_boar_jr",
+        "loot_mythic_lost_boy",
+        "loot_epic_gorgon",
+        "loot_mythic_ladon",
+        "loot_mythic_circe",
+        "loot_boss_cyclops",
+        "loot_epic_siren",
+        "loot_rare_charm",
+    ],
+
+    "Oferendas": [
+        "loot_epic_nike",
+        "loot_epic_hestia",
+        "loot_epic_demeter",
+        "loot_epic_dionysus",
+        "loot_epic_artemis",
+        "loot_epic_apollo",
+        "loot_mythic_nike",
+        "loot_mythic_hestia",
+        "loot_mythic_demeter",
+        "loot_mythic_dionysus",
+        "loot_mythic_artemis",
+        "loot_mythic_apollo",
+    ],
+
+    "Moeda": [
+        "loot_orb_red",
+        "loot_currency",
+    ],
+
+    "Materiais": [
+        "loot_common_spear",
+        "loot_common_shield",
+        "loot_rare_spear",
+        "loot_rare_shield",
+        "loot_epic_spear_tip",
+        "loot_epic_spear_tip_status",
+        "loot_epic_spear_grip",
+        "loot_epic_spear_tail",
+        "loot_epic_shield",
+    ],
 }
 
 
@@ -200,12 +262,65 @@ def ensure_found_item(root, item_id):
     write_inner(root, "progressionFlagsJson", progression)
 
 
+def remove_found_item(root, item_id):
+    progression = read_inner(root, "progressionFlagsJson")
+
+    micro = progression.get("microFlags", {})
+
+    if not isinstance(micro, dict):
+        return
+
+    keys = micro.get("keyData", [])
+    values = micro.get("valueData", [])
+
+    if not isinstance(keys, list):
+        return
+
+    if not isinstance(values, list):
+        return
+
+    if "FoundItems" not in keys:
+        return
+
+    index = keys.index("FoundItems")
+
+    if index >= len(values):
+        return
+
+    entry = values[index]
+
+    if not isinstance(entry, dict):
+        return
+
+    data = entry.get("data", [])
+
+    if not isinstance(data, list):
+        return
+
+    # Remove todas as ocorrências do ID, caso existam duplicatas.
+    filtered = [
+        value for value in data
+        if value != item_id
+    ]
+
+    if len(filtered) == len(data):
+        return
+
+    entry["data"] = filtered
+
+    micro["keyData"] = keys
+    micro["valueData"] = values
+    progression["microFlags"] = micro
+
+    write_inner(root, "progressionFlagsJson", progression)
+
+
 class SaveEditor:
     def __init__(self, window):
         self.window = window
         self.window.title(APP_TITLE)
-        self.window.geometry("940x680")
-        self.window.minsize(760, 520)
+        self.window.geometry("940x720")
+        self.window.minsize(760, 540)
 
         self.save_path = None
         self.header = None
@@ -213,10 +328,8 @@ class SaveEditor:
         self.parsed = None
         self.root_key = "gameSaveDataV2ref"
 
-        self.catalog = dict(sorted(
-            CATALOG.items(),
-            key=lambda item: item[1].casefold()
-        ))
+        # Mantém a ordem original do catálogo.
+        self.catalog = dict(CATALOG)
 
         self.quantities = {}
         self.original_quantities = {}
@@ -278,7 +391,7 @@ class SaveEditor:
         ttk.Entry(
             bulk,
             textvariable=self.bulk_value,
-            width=15
+            width=12
         ).pack(side="left", padx=5)
 
         ttk.Button(
@@ -287,30 +400,57 @@ class SaveEditor:
             command=self.apply_to_zero_items
         ).pack(side="left", padx=5)
 
+        ttk.Button(
+            bulk,
+            text="Definir todos como 999999",
+            command=self.set_all_999999
+        ).pack(side="left", padx=5)
+
         ttk.Label(
             bulk,
-            text="Somente os 26 itens autorizados."
+            text="40 itens autorizados."
         ).pack(side="left", padx=10)
 
         table_frame = ttk.Frame(self.window, padding=10)
         table_frame.pack(fill="both", expand=True)
 
-        columns = ("name", "item_id", "quantity")
+        columns = ("item_id", "quantity")
 
         self.table = ttk.Treeview(
             table_frame,
             columns=columns,
-            show="headings",
+            show="tree headings",
             selectmode="browse"
         )
 
-        self.table.heading("name", text="Item")
+        self.table.heading("#0", text="Categoria / Item")
         self.table.heading("item_id", text="ID interno")
         self.table.heading("quantity", text="Quantidade")
 
-        self.table.column("name", width=270)
-        self.table.column("item_id", width=370)
-        self.table.column("quantity", width=120, anchor="center")
+        self.table.column(
+            "#0",
+            width=280,
+            minwidth=200,
+            stretch=True
+        )
+
+        self.table.column(
+            "item_id",
+            width=370,
+            minwidth=220
+        )
+
+        self.table.column(
+            "quantity",
+            width=120,
+            minwidth=90,
+            anchor="center"
+        )
+
+        self.table.tag_configure(
+            "category",
+            font=("Segoe UI", 10, "bold")
+        )
 
         scrollbar = ttk.Scrollbar(
             table_frame,
@@ -331,8 +471,8 @@ class SaveEditor:
         ttk.Label(
             bottom,
             text=(
-                "Dica: dê dois cliques na coluna Quantidade "
-                "para editar um item."
+                "Dica: expanda uma categoria e dê dois cliques "
+                "na coluna Quantidade para editar um item."
             )
         ).pack(anchor="w")
 
@@ -416,15 +556,29 @@ class SaveEditor:
         for row in self.table.get_children():
             self.table.delete(row)
 
-        for item_id, label in self.catalog.items():
-            quantity = self.quantities.get(item_id, 0)
+        for category, item_ids in CATEGORIES.items():
+            category_iid = f"category_{category.lower()}"
 
             self.table.insert(
                 "",
                 "end",
-                iid=item_id,
-                values=(label, item_id, quantity)
+                iid=category_iid,
+                text=category,
+                tags=("category",),
+                open=True
             )
+
+            for item_id in item_ids:
+                label = self.catalog[item_id]
+                quantity = self.quantities.get(item_id, 0)
+
+                self.table.insert(
+                    category_iid,
+                    "end",
+                    iid=item_id,
+                    text=label,
+                    values=(item_id, quantity)
+                )
 
     def edit_quantity(self, event):
         region = self.table.identify("region", event.x, event.y)
@@ -435,7 +589,12 @@ class SaveEditor:
         column = self.table.identify_column(event.x)
         row = self.table.identify_row(event.y)
 
-        if column != "#3" or not row:
+        # A coluna #2 corresponde à Quantidade.
+        if column != "#2" or not row:
+            return
+
+        # Impede a edição dos títulos das categorias.
+        if row not in self.catalog:
             return
 
         bbox = self.table.bbox(row, column)
@@ -475,7 +634,8 @@ class SaveEditor:
                 )
 
                 self.status.set(
-                    f"{self.catalog[row]}: quantidade definida para {value}."
+                    f"{self.catalog[row]}: quantidade definida para {value}. "
+                    "A flag FoundItems será sincronizada na exportação."
                 )
 
             except ValueError:
@@ -517,7 +677,19 @@ class SaveEditor:
 
         self.status.set(
             f"{changed} itens zerados receberam a quantidade {value}. "
-            "As flags FoundItems serão avaliadas na exportação."
+            "As flags FoundItems serão sincronizadas na exportação."
+        )
+
+    def set_all_999999(self):
+        for item_id in self.catalog:
+            self.quantities[item_id] = DEFAULT_QUANTITY
+
+        self.refresh_table()
+
+        self.status.set(
+            f"Todos os {len(self.catalog)} itens foram definidos "
+            f"para {DEFAULT_QUANTITY}. "
+            "As flags FoundItems serão sincronizadas na exportação."
         )
 
     def reload_save(self):
@@ -604,6 +776,7 @@ class SaveEditor:
                     new_items.append(item)
 
             found_updates = []
+            found_removals = []
 
             for item_id in self.catalog:
                 quantity = self.quantities.get(item_id, 0)
@@ -620,16 +793,27 @@ class SaveEditor:
                     new_items.append(new_item)
                     existing[item_id] = new_item
 
-                # Só adiciona FoundItems na transição de zero para positivo.
-                # Reduzir a quantidade para zero não remove a flag.
+                # Transição de zero para positivo: adiciona a flag.
                 if old_quantity == 0 and quantity > 0:
                     found_updates.append(item_id)
+
+                # Transição de positivo para zero: remove a flag.
+                elif old_quantity > 0 and quantity == 0:
+                    found_removals.append(item_id)
 
             wallet["walletItems"] = new_items
             write_inner(root, "walletJson", wallet)
 
+            # Sincroniza FoundItems conforme as alterações realizadas.
             for item_id in found_updates:
                 ensure_found_item(root, item_id)
+
+            for item_id in found_removals:
+                remove_found_item(root, item_id)
+
+            # Limpa flags obsoletas sem alterar quantidades no Wallet.
+            for item_id in FLAGS_TO_REMOVE:
+                remove_found_item(root, item_id)
 
             output = encode_save(
                 self.header,
